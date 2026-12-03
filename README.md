@@ -1,157 +1,166 @@
-# 🧪 Aprenda Solidity com Exemplos Práticos
+# 🧪 Learn Solidity with Practical Examples
 
-Material didático criado e ministrado por [Djairo Dantas](https://github.com/djairofilho)
-em curso de introdução a Solidity.
+Teaching material created and taught by [Djairo Dantas](https://github.com/djairofilho)
+in an introductory Solidity course.
 
-Bem-vindo! Este é um mini-curso progressivo com 12 contratos organizados em 3 níveis de dificuldade que cobrem os fundamentos essenciais de Solidity até padrões reais de produção.
+Welcome! This is a progressive mini-course with 12 contracts organized into
+3 difficulty levels covering essential Solidity fundamentals through real
+production patterns.
 
-## 🎯 Trilha Pedagógica em 3 Níveis
+## 🎯 Learning Path in 3 Levels
 
-**Nível 1: Básicos** (7 contratos) — conceitos essenciais  
-**Nível 2: Intermediários** (5 contratos) — bridge para concepções avançadas  
-**Nível 3: Tokens** (2 contratos) — padrões de produção (ERC20 e ERC721)
+**Level 1: Basics** (7 contracts) — essential concepts  
+**Level 2: Intermediate** (5 contracts) — bridge to advanced concepts  
+**Level 3: Tokens** (2 contracts) — production patterns (ERC20 and ERC721)
 
-## 📚 Ordem Sugerida pra Aula
+## 📚 Suggested Class Order
 
-| # | Contrato | Conceitos | Dificuldade |
+| # | Contract | Concepts | Difficulty |
 |---|----------|-----------|-------------|
-| 1️⃣ | **Contador** | Estado • Funções | ⭐ Básico |
-| 2️⃣ | **Votação** | Mapping • Lógica | ⭐ Básico |
-| 3️⃣ | **Cofrinho** | Payable • ETH Real | ⭐⭐ Iniciante |
-| 4️⃣ | **Admin** | msg.sender • Modifier | ⭐⭐ Iniciante |
-| 5️⃣ | **Faucet** | Timestamp • Controle | ⭐⭐ Iniciante |
-| 6️⃣ | **Cara ou Coroa** | Hash • Pseudo-Random | ⭐⭐⭐ Intermediário |
-| 7️⃣ | **Registro** | Struct • Arrays | ⭐⭐⭐ Intermediário |
+| 1️⃣ | **Counter** | State • Functions | ⭐ Basic |
+| 2️⃣ | **Voting** | Mapping • Logic | ⭐ Basic |
+| 3️⃣ | **Piggy Bank** | Payable • Real ETH | ⭐⭐ Beginner |
+| 4️⃣ | **Admin** | msg.sender • Modifier | ⭐⭐ Beginner |
+| 5️⃣ | **Faucet** | Timestamp • Control | ⭐⭐ Beginner |
+| 6️⃣ | **Coin Flip** | Hash • Pseudo-Random | ⭐⭐⭐ Intermediate |
+| 7️⃣ | **Registry** | Struct • Arrays | ⭐⭐⭐ Intermediate |
 
 ---
 
-## 📖 Guias Essenciais para Iniciantes
+## 📖 Essential Beginner Guides
 
-Antes dos contratos práticos, siga esta ordem de estudo:
+Before the practical contracts, follow this study order:
 
-1. Fundamentos (tipos, `uint`, `mapping`, `require`, `msg.sender`): [docs/fundamentos-tipos-dados-solidity.md](docs/fundamentos-tipos-dados-solidity.md)
-2. Visibilidade (`public`, `private`, `internal`, `external`): [docs/visibilidade-solidity.md](docs/visibilidade-solidity.md)
-3. Funcoes, eventos e modifiers: [docs/funcoes-eventos-modifiers-solidity.md](docs/funcoes-eventos-modifiers-solidity.md)
-4. Nomenclatura no Solidity: [docs/nomenclatura-solidity-underscore.md](docs/nomenclatura-solidity-underscore.md)
-5. Guia pratico do Remix: [docs/remix-guia-pratico.md](docs/remix-guia-pratico.md)
-6. FAQ de duvidas e erros comuns: [docs/faq-erros-comuns-solidity.md](docs/faq-erros-comuns-solidity.md)
-
----
-
-## 🎯 O que cada um ensina
-
-### 🧮 1. Contador (Ultra Básico)
-
-**Problema:** Como guardar um número que persista na blockchain e seja acessível a todos?
-
-**Conceitos:**
-- Variável de estado (`uint256`)
-- Leitura automática (`public`)
-- Alteração de estado simples
-- Funções básicas sem retorno
-
-**Use case:** Aprender o mínimo necessário
+1. Fundamentals (types, `uint`, `mapping`, `require`, `msg.sender`): [docs/fundamentos-tipos-dados-solidity.md](docs/fundamentos-tipos-dados-solidity.md)
+2. Visibility (`public`, `private`, `internal`, `external`): [docs/visibilidade-solidity.md](docs/visibilidade-solidity.md)
+3. Functions, events, and modifiers: [docs/funcoes-eventos-modifiers-solidity.md](docs/funcoes-eventos-modifiers-solidity.md)
+4. Solidity naming conventions: [docs/nomenclatura-solidity-underscore.md](docs/nomenclatura-solidity-underscore.md)
+5. Practical Remix guide: [docs/remix-guia-pratico.md](docs/remix-guia-pratico.md)
+6. FAQ on common errors: [docs/faq-erros-comuns-solidity.md](docs/faq-erros-comuns-solidity.md)
 
 ---
 
-### 🗳️ 2. Votação 
+## 🎯 What each contract teaches
 
-**Problema:** Como registrar votos de forma justa, impedindo que alguém vote duas vezes?
+### 🧮 1. Counter (Ultra Basic)
 
-**Conceitos:**
-- `mapping` (dicionário blockchain)
-- Lógica de negócio (`require`)
-- Controle simples de acesso
-- Estrutura condicional
+**Problem:** How do you store a number that persists on the blockchain and
+is accessible to everyone?
 
-**Use case:** Engajamento • Lógica real
+**Concepts:**
+- State variable (`uint256`)
+- Automatic reading (`public`)
+- Simple state change
+- Basic functions without a return value
 
----
-
-### 💰 3. Cofrinho (Depositar/Retirar ETH)
-
-**Problema:** Como gerenciar diferentes saldos de usuários e permitir depósitos/saques?
-
-**Conceitos:**
-- Função `payable`
-- `msg.value` (ETH recebido)
-- `msg.sender` (quem chamou)
-- Transferência de ETH (`.transfer()`)
-- Segurança básica
-
-**Use case:** Primeira vez com dinheiro real
+**Use case:** Learning the bare minimum
 
 ---
 
-### 🔐 4. Admin (Controle de Dono)
+### 🗳️ 2. Voting
 
-**Problema:** Como garantir que apenas o proprietário do contrato possa executar ações críticas?
+**Problem:** How do you record votes fairly, preventing anyone from voting
+twice?
 
-**Conceitos:**
-- `msg.sender` (identidade)
-- `constructor()` (inicialização)
-- `modifier` (reutilizável)
-- Padrão de **ownership** (MUITO usado em Web3)
+**Concepts:**
+- `mapping` (blockchain dictionary)
+- Business logic (`require`)
+- Simple access control
+- Conditional structure
 
-**Use case:** Proteger funções administrativas
-
----
-
-### 🎁 5. Faucet (Distribuidor)
-
-**Problema:** Como distribuir recursos periodicamente, impedindo que alguém saque múltiplas vezes em poucos minutos?
-
-**Conceitos:**
-- `block.timestamp` (tempo do blockchain)
-- Controle de taxa (rate limiting)
-- Integração com tokens
-- Lógica real de DeFi
-
-**Use case:** Aplicação prática de Web3
+**Use case:** Engagement • Real-world logic
 
 ---
 
-### 🎲 6. Cara ou Coroa
+### 💰 3. Piggy Bank (Deposit/Withdraw ETH)
 
-**Problema:** Como criar um sorteio/jogo em um ambiente determinístico como a blockchain?
+**Problem:** How do you manage different user balances and allow
+deposits/withdrawals?
 
-**Conceitos:**
-- Pseudo-random com `keccak256()`
-- Hash de dados
-- Limitações da blockchain (determinismo)
-- Diversão! 🎉
+**Concepts:**
+- `payable` function
+- `msg.value` (received ETH)
+- `msg.sender` (who called)
+- ETH transfer (`.transfer()`)
+- Basic security
 
-**Use case:** Deixar a aula leve • Aprender sobre randomness
-
----
-
-### 🧾 7. Registro (Cartório)
-
-**Problema:** Como armazenar múltiplos registros com dados estruturados e histórico completo?
-
-**Conceitos:**
-- `struct` (tipos customizados)
-- `arrays` (listas)
-- Persistência em blockchain
-- Iteração de dados
-
-**Use case:** Aplicação real • Notarização
+**Use case:** First contact with real money
 
 ---
 
-## 🧠 O que você cobre com esses 7 contratos
+### 🔐 4. Admin (Ownership Control)
 
-✅ **Estado & Variáveis** — como dados persistem  
-✅ **Funções & Lógica** — programação básica  
-✅ **Payable & ETH** — lidar com dinheiro real  
-✅ **Segurança** — modifiers, require, access control  
-✅ **Padrões Reais** — ownership, rate limiting, tokenomics  
-✅ **Tipos de Dados** — uint, mapping, struct, arrays  
+**Problem:** How do you ensure only the contract owner can run critical
+actions?
+
+**Concepts:**
+- `msg.sender` (identity)
+- `constructor()` (initialization)
+- `modifier` (reusable)
+- The **ownership** pattern (VERY common in Web3)
+
+**Use case:** Protecting administrative functions
+
+---
+
+### 🎁 5. Faucet (Distributor)
+
+**Problem:** How do you distribute resources periodically, preventing
+someone from withdrawing multiple times within minutes?
+
+**Concepts:**
+- `block.timestamp` (blockchain time)
+- Rate limiting
+- Token integration
+- Real DeFi logic
+
+**Use case:** Practical Web3 application
+
+---
+
+### 🎲 6. Coin Flip
+
+**Problem:** How do you build a raffle/game in a deterministic environment
+like the blockchain?
+
+**Concepts:**
+- Pseudo-randomness with `keccak256()`
+- Data hashing
+- Blockchain limitations (determinism)
+- Fun! 🎉
+
+**Use case:** Keeping the class light • Learning about randomness
+
+---
+
+### 🧾 7. Registry (Notary)
+
+**Problem:** How do you store multiple records with structured data and a
+full history?
+
+**Concepts:**
+- `struct` (custom types)
+- `arrays` (lists)
+- Blockchain persistence
+- Data iteration
+
+**Use case:** Real-world application • Notarization
+
+---
+
+## 🧠 What these 7 contracts cover
+
+✅ **State & Variables** — how data persists  
+✅ **Functions & Logic** — basic programming  
+✅ **Payable & ETH** — handling real money  
+✅ **Security** — modifiers, require, access control  
+✅ **Real Patterns** — ownership, rate limiting, tokenomics  
+✅ **Data Types** — uint, mapping, struct, arrays  
 ✅ **Blockchain Primitives** — msg.sender, block.timestamp, keccak256
 
 ---
 
-## 📂 Estrutura de Arquivos
+## 📂 File Structure
 
 ```
 MentoriaBlockchain/
@@ -177,38 +186,39 @@ MentoriaBlockchain/
 
 ---
 
-## 🌉 Contratos Bridge (Intermediário)
+## 🌉 Bridge Contracts (Intermediate)
 
-Após dominar os 7 básicos, explore esses contratos que conectam conceitos preparando para tokens e DeFi.
+After mastering the 7 basics, explore these contracts that connect
+concepts in preparation for tokens and DeFi.
 
-| # | Contrato | Conceitos | Dificuldade |
+| # | Contract | Concepts | Difficulty |
 |---|----------|-----------|-------------|
-| 8️⃣ | **Whitelist** | Array • Mapping • Access Control | ⭐⭐ Intermediário |
-| 9️⃣ | **Leilão** | Tracking bids • Refund logic | ⭐⭐ Intermediário |
-| 🔟 | **MultiSig** | Voting • Proposals • Execution | ⭐⭐⭐ Avançado |
-| 1️⃣1️⃣ | **Staking** | Lock period • Rewards • Claim | ⭐⭐⭐ Avançado |
-| 1️⃣2️⃣ | **Marketplace** | Inventory • Comissões • Vendas | ⭐⭐⭐ Avançado |
+| 8️⃣ | **Whitelist** | Array • Mapping • Access Control | ⭐⭐ Intermediate |
+| 9️⃣ | **Auction** | Bid tracking • Refund logic | ⭐⭐ Intermediate |
+| 🔟 | **MultiSig** | Voting • Proposals • Execution | ⭐⭐⭐ Advanced |
+| 1️⃣1️⃣ | **Staking** | Lock period • Rewards • Claim | ⭐⭐⭐ Advanced |
+| 1️⃣2️⃣ | **Marketplace** | Inventory • Fees • Sales | ⭐⭐⭐ Advanced |
 
-### 🏳️ 8. Whitelist (Controle de Acesso)
+### 🏳️ 8. Whitelist (Access Control)
 
-**Problema:** Como fazer uma pré-venda restrita apenas para endereços aprovados?
+**Problem:** How do you run a presale restricted to approved addresses?
 
-**Conceitos:**
-- Array de endereços
-- Mapping para verificação rápida
+**Concepts:**
+- Array of addresses
+- Mapping for fast verification
 - Access control pattern
 
-**Use case:** Presale, whitelist em lançamento
+**Use case:** Presales, launch whitelists
 
 ---
 
-### 🏛️ 9. Leilão (Bidding System)
+### 🏛️ 9. Auction (Bidding System)
 
-**Problema:** Como implementar um leilão onde o maior lance vence?
+**Problem:** How do you implement an auction where the highest bid wins?
 
-**Conceitos:**
-- Tracking de bids
-- Comparação de valores
+**Concepts:**
+- Bid tracking
+- Value comparison
 - Refund logic
 - Time-based logic
 
@@ -216,98 +226,105 @@ Após dominar os 7 básicos, explore esses contratos que conectam conceitos prep
 
 ---
 
-### 🗝️ 10. MultiSig Simples (Múltiplas Assinaturas)
+### 🗝️ 10. Simple MultiSig (Multiple Signatures)
 
-**Problema:** Como exigir aprovação de múltiplos signatários antes de executar uma ação?
+**Problem:** How do you require approval from multiple signers before
+executing an action?
 
-**Conceitos:**
+**Concepts:**
 - Voting pattern
 - Proposals
 - Threshold logic
 - Execution control
 
-**Use case:** Tesouro coletivo, DAOs, contratos seguros de produção
+**Use case:** Shared treasuries, DAOs, production-grade secure contracts
 
 ---
 
 ### 💎 11. Staking (Lock & Reward)
 
-**Problema:** Como incentivar usuários que delegam seus fundos com recompensas?
+**Problem:** How do you incentivize users who lock their funds with
+rewards?
 
-**Conceitos:**
+**Concepts:**
 - Lock period
 - Time-based rewards
 - Claim mechanism
 - APY/rate calculations
 
-**Use case:** Yield farming, staking pools, incentivos
+**Use case:** Yield farming, staking pools, incentives
 
 ---
 
 ### 🛍️ 12. Marketplace (Buy/Sell)
 
-**Problema:** Como criar um marketplace P2P com múltiplos vendedores e comissão da plataforma?
+**Problem:** How do you build a P2P marketplace with multiple sellers and
+a platform fee?
 
-**Conceitos:**
+**Concepts:**
 - Inventory management
-- Comissões
-- Vendedor tracking
+- Fees
+- Seller tracking
 - Withdraw pattern
 
-**Use case:** NFT marketplace, peer-to-peer trading, e-commerce Web3
+**Use case:** NFT marketplaces, peer-to-peer trading, Web3 e-commerce
 
 ---
 
-## 🪙 Padrões de Tokens (Avançado)
+## 🪙 Token Patterns (Advanced)
 
-Após dominar os 7 exemplos, você pode explorar implementações reais de tokens!
+After mastering the examples, you can explore real token implementations!
 
-### 🔷 ERC20 (Fungível - Criptomoedas)
-Implementação completa do padrão ERC20 para criar suas próprias criptomoedas.
+### 🔷 ERC20 (Fungible — Cryptocurrencies)
+A complete implementation of the ERC20 standard for creating your own
+cryptocurrencies.
 
-**Conceitos:**
-- `transfer()` e `transferFrom()` — enviar tokens
-- `balanceOf()` — saldo de um endereço
-- `approve()` e `allowance()` — autorização delegada
+**Concepts:**
+- `transfer()` and `transferFrom()` — sending tokens
+- `balanceOf()` — balance of an address
+- `approve()` and `allowance()` — delegated authorization
 - Events (`Transfer`, `Approval`)
-- Decimals e supply total
+- Decimals and total supply
 
-**Use case:** Criar seu próprio token (tipo seu próprio "Bitcoin")
+**Use case:** Creating your own token (like your own "Bitcoin")
 
-### 🎨 ERC721 (Não-Fungível - NFTs)
-Implementação completa do padrão ERC721 para criar coleções de NFTs.
+### 🎨 ERC721 (Non-Fungible — NFTs)
+A complete implementation of the ERC721 standard for creating NFT
+collections.
 
-**Conceitos:**
-- `tokenURI()` — metadados do NFT (imagem, propriedades)
-- `ownerOf()` — quem possui um token específico
-- `mint()` e `burn()` — criar e destruir NFTs
-- `safeTransferFrom()` — transferência segura
+**Concepts:**
+- `tokenURI()` — NFT metadata (image, properties)
+- `ownerOf()` — who owns a specific token
+- `mint()` and `burn()` — creating and destroying NFTs
+- `safeTransferFrom()` — safe transfer
 - Events (`Transfer`, `Approval`)
 
-**Use case:** Criar sua primeira coleção de NFTs (arte digital, certificados, colecionáveis)
+**Use case:** Creating your first NFT collection (digital art,
+certificates, collectibles)
 
 ---
 
-## 🚀 Como Testar
+## 🚀 How to Test
 
-Copie o código de qualquer arquivo `.sol` e:
+Copy the code from any `.sol` file and:
 
-1. Abra [Remix IDE](https://remix.ethereum.org)
-2. Crie um arquivo novo
-3. Cole o código
+1. Open [Remix IDE](https://remix.ethereum.org)
+2. Create a new file
+3. Paste the code
 4. Compile (`Ctrl+S`)
-5. Deploy e interaja!
+5. Deploy and interact!
 
-Para um passo a passo completo de ambiente, contas, envio de ETH e leitura de logs:
+For a full walkthrough of the environment, accounts, sending ETH, and
+reading logs:
 
 - [docs/remix-guia-pratico.md](docs/remix-guia-pratico.md)
 
-## ❓ Dúvidas Frequentes
+## ❓ Frequently Asked Questions
 
-Se os alunos travarem em erros de compilação/revert, consulte:
+If students get stuck on compilation/revert errors, see:
 
 - [docs/faq-erros-comuns-solidity.md](docs/faq-erros-comuns-solidity.md)
 
 ---
 
-Bora codar! 🎓
+Let's code! 🎓
