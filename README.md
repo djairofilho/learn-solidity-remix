@@ -1,5 +1,8 @@
 # 🧪 Aprenda Solidity com Exemplos Práticos
 
+Material didático criado e ministrado por [Djairo Dantas](https://github.com/djairofilho)
+em curso de introdução a Solidity.
+
 Bem-vindo! Este é um mini-curso progressivo com 12 contratos organizados em 3 níveis de dificuldade que cobrem os fundamentos essenciais de Solidity até padrões reais de produção.
 
 ## 🎯 Trilha Pedagógica em 3 Níveis
